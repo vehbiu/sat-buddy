@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+table {
+    border-collapse: collapse;
+    border: 1px solid #353638;
+    border-radius: 0.5rem;
+}
+
+table td,
+table th {
+    border: 1px solid #353638;
+    padding: 0.5rem;
+}
+
+figure[class="table"] {
+    display: table;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+.stem_paragraph {
+    display: inline;
+    /* Remove flex properties since we want inline flow */
+    word-wrap: break-word;
+    /* Add some spacing between elements if needed */
+    gap: .3rem;
+}
+
+/* Make inner spans behave as inline */
+.stem_paragraph * {
+    display: inline;
+}
