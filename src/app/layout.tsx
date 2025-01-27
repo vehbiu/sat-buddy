@@ -44,6 +44,8 @@ export default function RootLayout({
     <html lang="en" className={`${GeistSans.variable}`}>
       <body>
         {children}
+        {/* React Scan */}
+        {/* <script src="https://unpkg.com/react-scan/dist/auto.global.js"></script> */}
         {/* Structured Data */}
         <script
           type="application/ld+json"

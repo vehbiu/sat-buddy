@@ -12,6 +12,9 @@ const config = {
     reactStrictMode: true,
     eslint: {
         ignoreDuringBuilds: true,
+    },
+    experimental: {
+        reactCompiler: true
     }
 };
 
