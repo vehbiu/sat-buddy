@@ -155,7 +155,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col bg-white rounded-lg shadow-lg border border-gray-200 min-h-0">
+      <div className="flex-1 flex flex-col bg-white rounded-lg shadow-lg border border-gray-200 min-h-0 max-h-[calc(100dvh-14rem)] overflow-auto">
         <div className="flex-1 flex flex-col lg:flex-row min-h-0">
           <div className="flex-1 p-8 lg:border-r border-gray-200 overflow-y-auto">
             {currentQuestion.prompt && (
@@ -184,7 +184,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
             )}
           </div>
 
-          <div className="p-8 bg-gray-50 overflow-y-auto border-t lg:border-t-0 border-gray-200">
+          <div className="p-8 bg-gray-50 overflow-y-auto border-t lg:border-t-0 border-gray-200 flex flex-col">
             {isMathMode && (
               <div
                 className={`fixed ${showCalculator ? 'block' : 'hidden'} shadow-2xl rounded-xl overflow-hidden select-none`}
@@ -236,7 +236,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
               </button>
             )}
 
-            <div className="space-y-4 w-full lg:w-[400px] xl:w-[480px]">
+            <div className="space-y-4 w-full lg:w-[400px] xl:w-[480px] flex-1 flex flex-col">
               {hasOptions ? (
                 currentQuestion.options?.map((option) => (
                   <button
@@ -291,39 +291,41 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
               )}
             </div>
 
-            <div className="mt-8 flex gap-4">
-              {(hasOptions || isSPRWithAnswers) && (
-                <button
-                  onClick={handleNext}
-                  disabled={!showExplanation && (!selectedOption && !textAnswer)}
-                  className={`flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-xl transition shadow-lg
+            <div className='flex flex-1 flex-col justify-end'>
+              <div className="mt-8 flex gap-4 max-h-24">
+                {(hasOptions || isSPRWithAnswers) && (
+                  <button
+                    onClick={handleNext}
+                    disabled={!showExplanation && (!selectedOption && !textAnswer)}
+                    className={`flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-xl transition shadow-lg
                     ${!showExplanation && (!selectedOption && !textAnswer)
-                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                      : 'bg-blue-600 text-white hover:bg-blue-700'}`}
-                >
-                  {showExplanation ? 'Next Question' : 'Check Answer'}
-                  <ChevronRight size={24} />
-                </button>
-              )}
+                        ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                        : 'bg-blue-600 text-white hover:bg-blue-700'}`}
+                  >
+                    {showExplanation ? 'Next Question' : 'Check Answer'}
+                    <ChevronRight size={24} />
+                  </button>
+                )}
 
-              {!hasOptions && !isSPRWithAnswers && showExplanation && (
-                <button
-                  onClick={handleNext}
-                  className="flex-1 flex items-center justify-center gap-2 px-6 py-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition shadow-lg"
-                >
-                  Next Question
-                  <ChevronRight size={24} />
-                </button>
-              )}
+                {!hasOptions && !isSPRWithAnswers && showExplanation && (
+                  <button
+                    onClick={handleNext}
+                    className="flex-1 flex items-center justify-center gap-2 px-6 py-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition shadow-lg"
+                  >
+                    Next Question
+                    <ChevronRight size={24} />
+                  </button>
+                )}
 
-              {answers.length > 0 && (
-                <button
-                  onClick={() => setShowStats(true)}
-                  className="px-6 py-4 text-gray-700 hover:text-gray-900 border rounded-xl hover:bg-white transition shadow-md"
-                >
-                  Show Stats
-                </button>
-              )}
+                {answers.length > 0 && (
+                  <button
+                    onClick={() => setShowStats(true)}
+                    className="px-6 py-4 text-gray-700 hover:text-gray-900 border rounded-xl hover:bg-white transition shadow-md"
+                  >
+                    Show Stats
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
