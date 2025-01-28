@@ -22,7 +22,7 @@ export const SkeletonLoading = () => {
         </div>
   
         {/* Main Content Skeleton */}
-        <div className="flex-1 flex flex-col bg-white rounded-lg shadow-lg border border-gray-200 min-h-0">
+        <div className="flex-1 flex flex-col bg-white rounded-lg shadow-lg border border-gray-200 min-h-0 max-h-[calc(100dvh-14rem)] overflow-auto">
           <div className="flex-1 flex flex-col lg:flex-row min-h-0">
             {/* Left Panel */}
             <div className="flex-1 p-8 lg:border-r border-gray-200 overflow-y-auto">
