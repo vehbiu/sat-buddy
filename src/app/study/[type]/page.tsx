@@ -5,6 +5,7 @@ import { ChevronRight, X, Calculator, Eye, Timer, CheckCircle, XCircle } from 'l
 import { Answer, Question } from '@/types';
 import { Stats } from '@/components/stats-display';
 import { ProgressBar } from '@/components/progress-bar';
+import { SkeletonLoading } from './skeleton-loading';
 
 export default function StudyPage(props: { params: Promise<{ type: string }> }) {
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
@@ -120,9 +121,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
 
   if (loading || !currentQuestion) {
     return (
-      <div className="flex-1 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent" />
-      </div>
+      <SkeletonLoading />
     );
   }
 
