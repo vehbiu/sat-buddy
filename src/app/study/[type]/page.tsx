@@ -185,7 +185,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
           <div className="p-8 bg-gray-50 overflow-y-auto border-t lg:border-t-0 border-gray-200">
             {isMathMode && (
               <div
-                className={`fixed ${showCalculator ? 'block' : 'hidden'} shadow-2xl rounded-xl overflow-hidden`}
+                className={`fixed ${showCalculator ? 'block' : 'hidden'} shadow-2xl rounded-xl overflow-hidden select-none`}
                 style={{
                   width: '450px',
                   height: '600px',
