@@ -156,7 +156,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
       </div>
 
       <div className="flex-1 flex flex-col bg-white rounded-lg shadow-lg border border-gray-200 min-h-0 max-h-[calc(100dvh-14rem)] overflow-auto">
-        <div className="flex-1 flex flex-col lg:flex-row min-h-0">
+        <div className="flex-1 flex flex-col lg:flex-row lg:min-h-0">
           <div className="flex-1 p-8 lg:border-r border-gray-200 overflow-y-auto">
             {currentQuestion.prompt && (
               <div className="mb-6 p-6 bg-gray-50 rounded-xl border border-gray-200 prose prose-sm max-w-none"
