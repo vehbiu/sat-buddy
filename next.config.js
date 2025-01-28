@@ -9,13 +9,19 @@ const config = {
     typescript: {
         ignoreBuildErrors: true,
     },
-    reactStrictMode: true,
     eslint: {
         ignoreDuringBuilds: true,
     },
+    reactStrictMode: true,
+    poweredByHeader: false,
+    assetPrefix: "",
     experimental: {
-        reactCompiler: true
-    }
+        reactCompiler: true,
+        serverActions: {
+            bodySizeLimit: "2mb",
+        },
+    },
+    generateBuildId: () => crypto.randomUUID() + "-" + crypto.randomUUID(),
 };
 
 export default config;
