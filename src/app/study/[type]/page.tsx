@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState, useEffect, use, useCallback } from 'react';
-import { ChevronRight, X, Calculator, Eye, Timer, CheckCircle, XCircle } from 'lucide-react';
-import { Answer, Question } from '@/types';
-import { Stats } from '@/components/stats-display';
-import { ProgressBar } from '@/components/progress-bar';
-import { SkeletonLoading } from './skeleton-loading';
+import { useState, useEffect, use, useCallback } from "react";
+import { ChevronRight, X, Calculator, Eye, Timer, CheckCircle, XCircle } from "lucide-react";
+import { Answer, Question } from "@/types";
+import { Stats } from "@/components/stats-display";
+import { ProgressBar } from "@/components/progress-bar";
+import { SkeletonLoading } from "./skeleton-loading";
 
 export default function StudyPage(props: { params: Promise<{ type: string }> }) {
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [textAnswer, setTextAnswer] = useState('');
+  const [textAnswer, setTextAnswer] = useState("");
   const [showExplanation, setShowExplanation] = useState(false);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [questions, setQuestions] = useState<Record<string, Question>>({});
@@ -23,23 +23,23 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
 
   const params = use(props.params);
-  const isMathMode = params.type === 'math';
+  const isMathMode = params.type === "math";
   const correctCount = answers.filter(a => a.correct).length;
 
   const fetchNextQuestion = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/study/random?type=' + params.type);
-      if (!res.ok) throw new Error('Failed to fetch question');
+      const res = await fetch("/api/study/random?type=" + params.type);
+      if (!res.ok) throw new Error("Failed to fetch question");
       const question = await res.json();
       setCurrentQuestion(question);
       setQuestions(prev => ({ ...prev, [question.id]: question }));
       setSelectedOption(null);
-      setTextAnswer('');
+      setTextAnswer("");
       setShowExplanation(false);
       setStartTime(Date.now());
     } catch (error) {
-      console.error('Failed to fetch question:', error);
+      console.error("Failed to fetch question:", error);
     }
     setLoading(false);
   }, [params.type]);
@@ -64,13 +64,13 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
     };
 
     if (isDragging) {
-      document.addEventListener('mousemove', handleMouseMove);
-      document.addEventListener('mouseup', handleMouseUp);
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
     }
 
     return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
     };
   }, [isDragging, dragOffset]);
 
@@ -91,7 +91,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
 
   const handleNext = () => {
     if (!showExplanation && currentQuestion) {
-      if (currentQuestion.type === 'spr' && currentQuestion.answers) {
+      if (currentQuestion.type === "spr" && currentQuestion.answers) {
         const isCorrect = (currentQuestion.answers as string[]).includes(textAnswer.trim());
         setShowExplanation(true);
         setAnswers([...answers, {
@@ -132,18 +132,18 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
   });
 
   const hasOptions = currentQuestion.options && currentQuestion.options.length > 0;
-  const isSPRWithAnswers = currentQuestion.type === 'spr' && currentQuestion.answers;
+  const isSPRWithAnswers = currentQuestion.type === "spr" && currentQuestion.answers;
 
   return (
     <div className="flex-1 flex flex-col">
       <div className="bg-white border-b mb-4 p-3 rounded-lg shadow-md">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4">
-            <h1 className="text-lg font-semibold">{params.type.toUpperCase()} Practice</h1>
+            <h1 className="text-lg font-semibold flex flex-row items-center gap-1">{params.type.toUpperCase()} <span className="hidden sm:block">Practice</span></h1>
             <span className="text-sm text-gray-500">{currentQuestion.type.toUpperCase()}</span>
           </div>
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2">
+            <div className="items-center gap-2 hidden md:flex">
               <Timer size={18} className="text-gray-500" />
               <span className="text-sm font-medium">{new Date(startTime).toLocaleTimeString()}</span>
             </div>
@@ -187,14 +187,14 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
           <div className="p-8 bg-gray-50 overflow-y-auto border-t lg:border-t-0 border-gray-200 flex flex-col">
             {isMathMode && (
               <div
-                className={`fixed ${showCalculator ? 'block' : 'hidden'} shadow-2xl rounded-xl overflow-hidden select-none`}
+                className={`fixed ${showCalculator ? "block" : "hidden"} shadow-2xl rounded-xl overflow-hidden select-none`}
                 style={{
-                  width: '450px',
-                  height: '600px',
+                  width: "450px",
+                  height: "600px",
                   left: `${calculatorPosition.x}px`,
                   top: `${calculatorPosition.y}px`,
-                  background: 'white',
-                  resize: 'both',
+                  background: "white",
+                  resize: "both",
                   zIndex: 50
                 }}
               >
@@ -232,7 +232,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
                 className="mb-6 w-full flex items-center justify-center gap-2 px-6 py-3 bg-white text-blue-600 rounded-xl border border-blue-200 hover:bg-blue-50 transition shadow-md"
               >
                 <Calculator size={20} />
-                {showCalculator ? 'Hide Calculator' : 'Show Calculator'}
+                {showCalculator ? "Hide Calculator" : "Show Calculator"}
               </button>
             )}
 
@@ -243,9 +243,9 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
                     key={option.id}
                     onClick={() => handleOptionSelect(option.id)}
                     className={`w-full text-left p-6 rounded-xl border transition shadow-md
-                      ${selectedOption === option.id ? 'border-blue-500 bg-blue-50' : 'border-gray-200 bg-white hover:border-gray-300'}
-                      ${showExplanation && option.correct ? 'bg-green-50 border-green-500' : ''}
-                      ${showExplanation && selectedOption === option.id && !option.correct ? 'bg-red-50 border-red-500' : ''}
+                      ${selectedOption === option.id ? "border-blue-500 bg-blue-50" : "border-gray-200 bg-white hover:border-gray-300"}
+                      ${showExplanation && option.correct ? "bg-green-50 border-green-500" : ""}
+                      ${showExplanation && selectedOption === option.id && !option.correct ? "bg-red-50 border-red-500" : ""}
                     `}
                   >
                     <div className="flex items-center gap-3">
@@ -270,11 +270,11 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
                     disabled={showExplanation}
                   />
                   {showExplanation && (
-                    <div className={`p-4 rounded-xl border ${currentQuestion.answers!.includes(textAnswer.trim()) ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}`}>
+                    <div className={`p-4 rounded-xl border ${currentQuestion.answers!.includes(textAnswer.trim()) ? "bg-green-50 border-green-500" : "bg-red-50 border-red-500"}`}>
                       <div className="font-medium mb-2">
-                        {currentQuestion.answers!.includes(textAnswer.trim()) ? 'Correct!' : 'Incorrect'}
+                        {currentQuestion.answers!.includes(textAnswer.trim()) ? "Correct!" : "Incorrect"}
                       </div>
-                      <div>Accepted answers: {currentQuestion.answers!.join(', ')}</div>
+                      <div>Accepted answers: {currentQuestion.answers!.join(", ")}</div>
                     </div>
                   )}
                 </div>
@@ -291,7 +291,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
               )}
             </div>
 
-            <div className='flex flex-1 flex-col justify-end'>
+            <div className="flex flex-1 flex-col justify-end">
               <div className="mt-8 flex gap-4 max-h-24">
                 {(hasOptions || isSPRWithAnswers) && (
                   <button
@@ -299,10 +299,10 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
                     disabled={!showExplanation && (!selectedOption && !textAnswer)}
                     className={`flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-xl transition shadow-lg
                     ${!showExplanation && (!selectedOption && !textAnswer)
-                        ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                        : 'bg-blue-600 text-white hover:bg-blue-700'}`}
+                        ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                        : "bg-blue-600 text-white hover:bg-blue-700"}`}
                   >
-                    {showExplanation ? 'Next Question' : 'Check Answer'}
+                    {showExplanation ? "Next Question" : "Check Answer"}
                     <ChevronRight size={24} />
                   </button>
                 )}
@@ -332,10 +332,10 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
       </div>
 
       <div className="mt-4 bg-white p-3 rounded-lg shadow-md border border-gray-200">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-6">
+        <div className="flex items-center justify-between gap-6">
+          <div className="flex items-center gap-6 flex-1">
             <span className="font-medium">Progress</span>
-            <div className="max-w-64 w-full">
+            <div className="flex-1">
               <ProgressBar correct={correctCount} total={answers.length} />
             </div>
             <span className="text-sm text-gray-600 hidden lg:block">
