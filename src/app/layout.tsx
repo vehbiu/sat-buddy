@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
-import { GeistSans } from "geist/font/sans";
 import { type Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import PlausibleProvider from 'next-plausible'
 
 export const metadata: Metadata = {
   title: "SAT Buddy: Free SAT Study Tools for Math, Reading, Writing",
@@ -41,33 +42,35 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable}`}>
-      <body>
-        {/* Main Children */}
-        {children}
+    <PlausibleProvider domain="satbuddy.vehbi.me" customDomain="https://plausible.vehbi.me" selfHosted trackOutboundLinks trackFileDownloads trackLocalhost>
+      <html lang="en" className={`${GeistSans.variable}`}>
+        <body>
+          {/* Main Children */}
+          {children}
 
-        {/* React Scan */}
-        {/* <script src="https://unpkg.com/react-scan/dist/auto.global.js"></script> */}
+          {/* React Scan */}
+          {/* <script src="https://unpkg.com/react-scan/dist/auto.global.js"></script> */}
 
-        {/* Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "EducationalOrganization",
-              "name": "SAT Buddy",
-              "description": "Free online SAT preparation platform offering practice tests and study resources.",
-              "url": "https://satbuddy.vehbi.me/",
-              "offers": {
-                "@type": "Offer",
-                "category": "Educational",
-                "price": "0"
-              }
-            })
-          }}
-        />
-      </body>
-    </html>
+          {/* Structured Data */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "EducationalOrganization",
+                "name": "SAT Buddy",
+                "description": "Free online SAT preparation platform offering practice tests and study resources.",
+                "url": "https://satbuddy.vehbi.me/",
+                "offers": {
+                  "@type": "Offer",
+                  "category": "Educational",
+                  "price": "0"
+                }
+              })
+            }}
+          />
+        </body>
+      </html>
+    </PlausibleProvider>
   );
 }
