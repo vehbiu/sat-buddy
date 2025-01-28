@@ -335,15 +335,15 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-6">
             <span className="font-medium">Progress</span>
-            <div className="w-64">
+            <div className="max-w-64 w-full">
               <ProgressBar correct={correctCount} total={answers.length} />
             </div>
-            <span className="text-sm text-gray-600">
+            <span className="text-sm text-gray-600 hidden lg:block">
               {correctCount}/{answers.length} Correct ({Math.round((correctCount / Math.max(answers.length, 1)) * 100)}%)
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-500">Question ID: {currentQuestion.id}</span>
+            <span className="text-sm text-gray-500 hidden sm:block">{currentQuestion.id}</span>
           </div>
         </div>
       </div>
