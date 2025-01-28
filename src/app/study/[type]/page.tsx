@@ -123,7 +123,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
 
   if (loading || !currentQuestion) {
     return (
-      <SkeletonLoading />
+      <SkeletonLoading correctCount={correctCount} answersCount={answers.length} type={params.type} />
     );
   }
 
@@ -136,6 +136,7 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
 
   return (
     <div className="flex-1 flex flex-col">
+      {/* Header */}
       <div className="bg-white border-b mb-4 p-3 rounded-lg shadow-md">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4">
