@@ -1,13 +1,15 @@
 "use client";
-import { Check, X, Timer, Brain, TrendingUp } from 'lucide-react';
+import { Check, X, Timer, Brain, TrendingUp, ArrowLeft } from 'lucide-react';
 import { Answer, Question } from '@/types';
+import Link from 'next/link';
 
 interface StatsProps {
-    answers: Answer[];
-    questions: Record<string, Question>;
+  answers: Answer[];
+  questions: Record<string, Question>;
+  onCancelAction: () => void;
 }
 
-export function Stats({ answers, questions }: StatsProps) {
+export function Stats({ answers, questions, onCancelAction }: StatsProps) {
   const correctCount = answers.filter(a => a.correct).length;
   const accuracy = (correctCount / answers.length) * 100;
   const avgTime = answers.reduce((acc, curr) => acc + curr.timeSpent, 0) / answers.length / 1000;
@@ -15,13 +17,17 @@ export function Stats({ answers, questions }: StatsProps) {
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-8 print:shadow-none print:p-4 print:max-w-none">
+      <button onClick={onCancelAction} className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition mb-6 print:hidden">
+        <ArrowLeft size={20} />
+        <span>Back to Study</span>
+      </button>
       <div className="flex justify-between items-center mb-6 print:mb-2">
         <div>
           <h2 className="text-2xl font-bold print:text-xl">Session Summary</h2>
           <p className="text-gray-500 hidden print:block print:text-sm">{date}</p>
         </div>
-        <button 
-          onClick={() => window.print()} 
+        <button
+          onClick={() => window.print()}
           className="px-4 py-2 text-gray-600 hover:text-gray-900 border rounded-lg hover:bg-gray-50 transition print:hidden"
         >
           Print Results
@@ -84,8 +90,8 @@ export function Stats({ answers, questions }: StatsProps) {
                   </div>
 
                   <div className="prose prose-sm max-w-none print:text-sm">
-                    <div className="font-medium print:text-base print:break-inside-avoid" 
-                      dangerouslySetInnerHTML={{ __html: question.content as string }} 
+                    <div className="font-medium print:text-base print:break-inside-avoid"
+                      dangerouslySetInnerHTML={{ __html: question.content as string }}
                     />
 
                     <div className="mt-4 space-y-2 print:mt-2 print:space-y-1 print:break-inside-avoid">
@@ -93,12 +99,12 @@ export function Stats({ answers, questions }: StatsProps) {
                       <div className={`${answer.correct ? "text-green-600" : "text-red-600"} print:text-sm`}
                         dangerouslySetInnerHTML={{ __html: selectedOption?.content || "No answer selected" }}
                       />
-                      
+
                       {!answer.correct && correctOption && (
                         <div className="print:break-inside-avoid">
                           <p className="font-medium text-gray-600 print:text-sm">Correct answer:</p>
-                          <div className="text-green-600 print:text-sm" 
-                            dangerouslySetInnerHTML={{ __html: correctOption.content }} 
+                          <div className="text-green-600 print:text-sm"
+                            dangerouslySetInnerHTML={{ __html: correctOption.content }}
                           />
                         </div>
                       )}
@@ -106,8 +112,8 @@ export function Stats({ answers, questions }: StatsProps) {
 
                     <div className="mt-4 print:mt-2 print:border-l print:border-gray-200 print:pl-4 print:break-inside-avoid">
                       <p className="font-medium text-gray-600 print:text-sm">Explanation:</p>
-                      <div className="text-gray-600 stem_paragraph print:text-sm" 
-                        dangerouslySetInnerHTML={{ __html: question.rationale }} 
+                      <div className="text-gray-600 stem_paragraph print:text-sm"
+                        dangerouslySetInnerHTML={{ __html: question.rationale }}
                       />
                     </div>
                   </div>

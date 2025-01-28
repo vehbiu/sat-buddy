@@ -116,7 +116,9 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
   };
 
   if (showStats) {
-    return <Stats answers={answers} questions={questions} />;
+    return <Stats answers={answers} questions={questions} onCancelAction={() => {
+      setShowStats(false);
+    }} />;
   }
 
   if (loading || !currentQuestion) {
@@ -314,12 +316,14 @@ export default function StudyPage(props: { params: Promise<{ type: string }> }) 
                 </button>
               )}
 
-              <button
-                onClick={() => setShowStats(true)}
-                className="px-6 py-4 text-gray-700 hover:text-gray-900 border rounded-xl hover:bg-white transition shadow-md"
-              >
-                End Session
-              </button>
+              {answers.length > 0 && (
+                <button
+                  onClick={() => setShowStats(true)}
+                  className="px-6 py-4 text-gray-700 hover:text-gray-900 border rounded-xl hover:bg-white transition shadow-md"
+                >
+                  Show Stats
+                </button>
+              )}
             </div>
           </div>
         </div>
