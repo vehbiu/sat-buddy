@@ -1,29 +1,57 @@
-# Create T3 App
+# SAT Buddy
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+A free website for practicing SAT Math and English questions. Pick a subject, answer questions, and see the explanation for each one.
 
-## What's next? How do I make an app with this?
+<p align="center">
+  <img src="docs/demo.gif" alt="SAT Buddy demo" width="820">
+</p>
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## Screenshots
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+| Home | Math |
+| --- | --- |
+| ![Home page](docs/home.png) | ![Math question](docs/math-explanation.png) |
+| **Calculator** | **English** |
+| ![Desmos calculator](docs/math-calculator.png) | ![English question](docs/english-explanation.png) |
+| **Results** | **Mobile** |
+| ![Session results](docs/stats.png) | <img src="docs/mobile-home.png" alt="Mobile layout" width="260"> |
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+> Screenshots use sample questions. The question bank isn't included in this repo.
 
-## Learn More
+## Features
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+- Math and English practice with random questions
+- Multiple choice and typed-in answer questions
+- Shows if you got it right, plus an explanation
+- Built-in Desmos calculator you can drag around
+- Results page with your score, accuracy, and time per question
+- Print your results
+- Works on phones
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+## Built with
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+- Next.js and React
+- TypeScript
+- Tailwind CSS
+- MySQL with Drizzle ORM
+- Bun
 
-## How do I deploy this?
+## Running it
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+You need [Bun](https://bun.sh) and Docker.
+
+```bash
+git clone https://github.com/vehbiu/sat-buddy.git
+cd sat-buddy
+bun install
+cp .env.example .env
+./start-database.sh
+bun run db:push
+bun run dev
+```
+
+Then open http://localhost:3000. You'll need to add your own questions to the database.
+
+## License
+
+[MIT](LICENSE)
